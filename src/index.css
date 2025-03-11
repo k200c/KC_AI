@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #00F0FF;
+  --secondary: #8A2BE2;
+  --accent: #00FF9D;
+  --background: #0A0A0F;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#0A0A0F] text-white font-body;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .glow-button {
+    @apply relative inline-flex items-center px-8 py-3 overflow-hidden rounded-full 
+           bg-gradient-to-r from-[#00F0FF] to-[#8A2BE2] 
+           font-heading text-white transition-all duration-300;
+  }
+
+  .glow-button::before {
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300
+           bg-gradient-to-r from-[#8A2BE2] to-[#00F0FF];
+    content: '';
+  }
+
+  .glow-button:hover::before {
+    @apply opacity-100;
+  }
+
+  .service-card {
+    @apply relative p-6 rounded-2xl bg-opacity-10 bg-white
+           backdrop-blur-sm border border-white/10
+           transition-all duration-300 hover:border-[#00F0FF]/50
+           hover:shadow-[0_0_30px_rgba(0,240,255,0.2)];
+  }
+
+  .neural-bg {
+    background-image: radial-gradient(circle at 50% 50%, 
+      rgba(138, 43, 226, 0.1) 0%, 
+      rgba(0, 240, 255, 0.1) 25%, 
+      rgba(0, 255, 157, 0.1) 50%, 
+      transparent 75%
+    );
+    animation: pulse 8s infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
