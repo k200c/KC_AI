@@ -1,7 +1,6 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { loadSlim } from "tsparticles-slim";
 import type { Container, Engine } from "tsparticles-engine";
-import { useEffect, useState } from 'react';
 import Particles from "react-tsparticles";
 
 export default function ParticlesBackground() {
